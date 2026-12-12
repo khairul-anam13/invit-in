@@ -1,0 +1,304 @@
+/* Panel pemilik. Melengkapi kelola.module.css. */
+
+.temaGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8.25rem, 1fr));
+  gap: 0.75rem;
+}
+
+.temaKartu {
+  position: relative;
+  display: grid;
+  gap: 0.2rem;
+  align-content: start;
+  padding: 0.6rem 0.6rem 0.7rem;
+  border: 1.5px solid rgba(28, 37, 65, 0.2);
+  border-radius: 6px;
+  background: #ffffff;
+  cursor: pointer;
+}
+
+.temaKartu:has(input:checked),
+.temaKartu[data-aktif] {
+  border-color: var(--nila);
+  box-shadow: 0 0 0 2px var(--nila);
+}
+
+.temaKartu input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  cursor: pointer;
+}
+
+.temaKartu:has(input:focus-visible) {
+  outline: 2px solid var(--nila);
+  outline-offset: 3px;
+}
+
+.mini {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 0.35rem;
+}
+
+.miniJudul,
+.miniJudul2,
+.miniAksen,
+.miniAksen2 {
+  position: absolute;
+  display: block;
+  border-radius: 2px;
+}
+
+.miniJudul {
+  left: 12%;
+  top: 22%;
+  width: 56%;
+  height: 12%;
+}
+
+.miniJudul2 {
+  left: 12%;
+  top: 40%;
+  width: 40%;
+  height: 12%;
+}
+
+.miniAksen {
+  left: 12%;
+  bottom: 16%;
+  width: 30%;
+  height: 8%;
+}
+
+.miniAksen2 {
+  right: 10%;
+  top: 14%;
+  width: 18%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+.temaNama {
+  font-weight: 700;
+}
+
+.temaGaya {
+  font-size: 0.8125rem;
+  color: var(--tinta-2);
+}
+
+.temaAksi {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  margin-top: 0.3rem;
+}
+
+.temaDemo {
+  position: relative;
+  z-index: 1;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--nila);
+}
+
+.temaPakai {
+  min-height: 2rem;
+  padding: 0 0.75rem;
+  border: 0;
+  border-radius: 3px;
+  background: var(--nila);
+  color: var(--mori);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.slugInput {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 400;
+  min-width: 0;
+}
+
+.slugInput .muted,
+.slugInput > span {
+  white-space: nowrap;
+  font-size: 0.875rem;
+}
+
+.slugInput input {
+  flex: 1;
+  min-width: 6rem;
+}
+
+.sukses {
+  display: grid;
+  gap: 0.6rem;
+  padding: 1rem;
+  border: 1.5px solid #1f6b43;
+  border-radius: 4px;
+  background: #f0f7f1;
+  overflow-wrap: anywhere;
+}
+
+.tombolBaris {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+/* Daftar undangan */
+
+.daftar {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.undangan {
+  display: grid;
+  grid-template-columns: 3.25rem 1fr;
+  gap: 0.25rem 0.85rem;
+  padding: 0.9rem;
+  border: 1px solid rgba(28, 37, 65, 0.18);
+  border-radius: 6px;
+  background: #fbfaf3;
+}
+
+.undangan .mini {
+  grid-row: span 3;
+  margin: 0;
+  aspect-ratio: 3 / 4;
+}
+
+.undanganJudul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.6rem;
+}
+
+.undanganNama {
+  font-family: var(--f-display), Georgia, serif;
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+
+.undanganMeta {
+  font-size: 0.875rem;
+  color: var(--tinta-2);
+}
+
+.angka {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  font-size: 0.875rem;
+}
+
+.angka b {
+  font-variant-numeric: tabular-nums;
+}
+
+.undanganAksi {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+}
+
+.status {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+}
+
+.status[data-s="aktif"] {
+  color: #1f6b43;
+}
+
+.status[data-s="draf"] {
+  color: #8a5a00;
+}
+
+.status[data-s="nonaktif"],
+.status[data-s="habis"] {
+  color: #9b2c1c;
+}
+
+.lunas {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #1f6b43;
+}
+
+.belumLunas {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #9b2c1c;
+}
+
+.filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0 0 1rem;
+}
+
+.filter a {
+  min-height: 2.25rem;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 0.85rem;
+  border: 1.5px solid rgba(28, 37, 65, 0.3);
+  border-radius: 999px;
+  color: var(--nila);
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.filter a[aria-current] {
+  background: var(--nila);
+  border-color: var(--nila);
+  color: var(--mori);
+}
+
+.kepala {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.detail {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+/* Empat angka: 2 kolom di HP, 4 kolom di layar lebar. */
+.stats4 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (min-width: 40rem) {
+  .stats4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

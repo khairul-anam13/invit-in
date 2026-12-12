@@ -1,0 +1,356 @@
+/*
+ * Tema Surat. Kertas abu kehijauan, tinta hampir hitam, satu warna aksen.
+ * Semua teks rata kiri dalam satu kolom selebar surat.
+ */
+.page {
+  --kertas: #eef0ec;
+  --tinta: #1f2421;
+  --redup: #5b6560;
+  --garis: #c3ccc5;
+  --aksen: #3d6b5a;
+
+  --c-bg: var(--kertas);
+  --c-fg: var(--tinta);
+  --c-muted: var(--redup);
+  --c-line: var(--garis);
+  --c-surface: #f7f8f5;
+  --c-accent: var(--aksen);
+  --c-on-accent: #ffffff;
+  --c-radius: 3px;
+  --c-head: var(--f-surat), Georgia, serif;
+
+  min-height: 100svh;
+  background: var(--kertas);
+  color: var(--tinta);
+  font-family: var(--f-surat), Georgia, serif;
+  font-optical-sizing: auto;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  padding-bottom: 5rem;
+}
+
+:global(body):has(.page) {
+  background: #eef0ec;
+}
+
+.kolom {
+  max-width: 34rem;
+  margin: 0 auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+.kecil {
+  font-size: 0.875rem;
+  letter-spacing: 0.01em;
+  color: var(--redup);
+}
+
+.redup {
+  color: var(--redup);
+}
+
+/* ---------- Sampul ---------- */
+
+.sampul {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: flex-end;
+  background: var(--kertas);
+  font-family: var(--f-surat), Georgia, serif;
+  color: var(--tinta);
+  transition: transform 0.95s cubic-bezier(0.7, 0, 0.2, 1);
+  box-shadow: 0 1px 0 var(--garis), 0 12px 40px rgba(31, 36, 33, 0.12);
+}
+
+.sampul[data-phase="bukak"] {
+  transform: translateY(-104%);
+}
+
+.sampulIsi {
+  width: 100%;
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 2rem 1.5rem max(2.5rem, env(safe-area-inset-bottom));
+  display: grid;
+  gap: 1.25rem;
+}
+
+.sampulNama {
+  display: grid;
+  font-size: clamp(3rem, 15vw, 4.75rem);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.dan {
+  font-size: 1.0625rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--redup);
+  margin: 0.6rem 0 0.4rem;
+}
+
+.kepada {
+  border-top: 1px solid var(--garis);
+  padding-top: 1rem;
+}
+
+.tamu {
+  font-size: 1.35rem;
+  line-height: 1.3;
+}
+
+.buka {
+  justify-self: start;
+  min-height: 3.1rem;
+  padding: 0 1.4rem;
+  border: 0;
+  border-radius: 3px;
+  background: var(--tinta);
+  color: var(--kertas);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.buka:focus-visible {
+  outline: 2px solid var(--aksen);
+  outline-offset: 3px;
+}
+
+/* ---------- Isi ---------- */
+
+.hero {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 1.25rem;
+  padding-bottom: 3rem;
+}
+
+.nama {
+  display: grid;
+  font-size: clamp(2.6rem, 12.5vw, 4.25rem);
+  font-weight: 300;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+
+.heroTanggal {
+  font-size: 1.125rem;
+  border-top: 1px solid var(--tinta);
+  padding-top: 0.75rem;
+}
+
+.bagian {
+  padding-top: 3.25rem;
+  padding-bottom: 3.25rem;
+  border-top: 1px solid var(--garis);
+  display: grid;
+  gap: 1.25rem;
+}
+
+.h2 {
+  font-size: 1.6rem;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.teks {
+  max-width: 32rem;
+}
+
+.salam {
+  font-style: italic;
+  color: var(--redup);
+}
+
+.orang {
+  padding-top: 1.25rem;
+  border-top: 1px dashed var(--garis);
+}
+
+.orangNama {
+  font-size: 1.65rem;
+  font-weight: 400;
+  line-height: 1.2;
+  margin-bottom: 0.35rem;
+}
+
+.tanggalBesar {
+  display: flex;
+  align-items: flex-end;
+  gap: 1rem;
+}
+
+.angka {
+  font-size: clamp(7rem, 40vw, 10.5rem);
+  font-weight: 200;
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  font-variant-numeric: lining-nums;
+  color: var(--aksen);
+}
+
+.bulan {
+  display: grid;
+  font-size: 1.25rem;
+  line-height: 1.3;
+  padding-bottom: 0.2rem;
+}
+
+.sisa {
+  font-size: 1.125rem;
+}
+
+.tautan {
+  justify-self: start;
+  color: var(--tinta);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--aksen);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  padding: 0.4rem 0;
+}
+
+.acara {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--tinta);
+}
+
+.acara li {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--garis);
+}
+
+.jam {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.9375rem;
+  padding-top: 0.2rem;
+}
+
+.acaraNama {
+  font-size: 1.3rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.skeleton {
+  height: 22rem;
+  border-radius: 3px;
+  background: var(--c-surface);
+}
+
+.penutup {
+  padding-bottom: 2rem;
+}
+
+.pengundang {
+  font-size: 1.5rem;
+  line-height: 1.3;
+}
+
+/* Komponen bersama: tombol peta jadi tautan biasa, form tanpa hiasan. */
+.pillSolid,
+.pillGhost {
+  min-height: 2.75rem;
+  border-color: var(--tinta);
+}
+
+.pillSolid {
+  background: var(--tinta);
+  color: var(--kertas);
+}
+
+.mapFrame {
+  aspect-ratio: 16 / 11;
+}
+
+.countNum {
+  font-weight: 300;
+}
+
+.wishTitle {
+  font-size: 1.3rem;
+}
+
+.bubble {
+  background: transparent;
+  border: 0;
+  border-left: 2px solid var(--garis);
+  border-radius: 0;
+  padding: 0.1rem 0 0.1rem 0.85rem;
+}
+
+.avatar {
+  background: var(--garis);
+  color: var(--tinta);
+  filter: none;
+}
+
+/* ---------- Tombol musik ---------- */
+
+.musik {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 0.9rem;
+  border: 1px solid var(--garis);
+  border-radius: 999px;
+  background: rgba(247, 248, 245, 0.92);
+  color: var(--tinta);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 0.9rem;
+}
+
+.eq i {
+  width: 3px;
+  height: 30%;
+  background: var(--aksen);
+}
+
+.musik[data-playing] .eq i {
+  animation: getar 0.9s ease-in-out infinite alternate;
+}
+
+.musik[data-playing] .eq i:nth-child(2) {
+  animation-delay: -0.3s;
+}
+
+.musik[data-playing] .eq i:nth-child(3) {
+  animation-delay: -0.6s;
+}
+
+@keyframes getar {
+  from {
+    height: 25%;
+  }
+  to {
+    height: 100%;
+  }
+}

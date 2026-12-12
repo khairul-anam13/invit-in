@@ -1,0 +1,128 @@
+:root {
+  --nila: #1c2541;
+  --nila-2: #2b3762;
+  --nila-gelap: #121931;
+  --janur: #dcdb8e;
+  --janur-tua: #8f9040;
+  --soga: #6e4125;
+  --mori: #f3f2e6;
+  --mori-2: #e7e6cf;
+  --tinta: #1c2541;
+  --tinta-2: #4a5068;
+
+  --lurik-h: linear-gradient(
+    180deg,
+    var(--nila) 0 3px,
+    var(--janur) 3px 4px,
+    var(--nila) 4px 8px,
+    var(--soga) 8px 11px,
+    var(--mori) 11px 12px,
+    var(--soga) 12px 15px,
+    var(--nila) 15px 19px,
+    var(--janur) 19px 20px,
+    var(--nila) 20px 23px
+  );
+  --lurik-v: linear-gradient(
+    90deg,
+    var(--nila) 0 2px,
+    var(--janur-tua) 2px 3px,
+    var(--soga) 3px 6px,
+    var(--mori) 6px 7px,
+    var(--soga) 7px 10px,
+    var(--janur-tua) 10px 11px,
+    var(--nila) 11px 13px
+  );
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+body {
+  margin: 0;
+  background: #f3f3f0;
+  color: var(--tinta);
+  font-family: var(--f-body), system-ui, sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+ol,
+ul,
+dl,
+dd,
+fieldset {
+  margin: 0;
+  padding: 0;
+}
+
+fieldset {
+  border: 0;
+  min-width: 0;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--janur-tua);
+  outline-offset: 3px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Kuntum melati jatuh (dipakai oleh sawurKembang). */
+@keyframes sawur {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--drift), 112vh, 0) rotate(var(--spin));
+    opacity: 0.85;
+  }
+}

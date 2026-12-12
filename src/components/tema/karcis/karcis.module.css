@@ -1,0 +1,668 @@
+/*
+ * Tema Karcis. Biru kobalt, kuning lemon, merah muda; garis tinta tebal dan bayangan padat.
+ * Huruf Unbounded yang lebar untuk judul.
+ */
+.page {
+  --kobalt: #2337ff;
+  --lemon: #e9f55a;
+  --pink: #ff8ad1;
+  --tinta: #15131a;
+
+  --c-bg: #ffffff;
+  --c-fg: var(--tinta);
+  --c-muted: #55525e;
+  --c-line: var(--tinta);
+  --c-surface: #ffffff;
+  --c-accent: var(--kobalt);
+  --c-on-accent: #ffffff;
+  --c-radius: 12px;
+  --c-head: var(--f-karcis), sans-serif;
+
+  background: var(--kobalt);
+  color: var(--tinta);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+:global(body):has(.page) {
+  background: #2337ff;
+}
+
+.kolom {
+  max-width: 32rem;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+  display: grid;
+  gap: 1.1rem;
+}
+
+.redup {
+  opacity: 0.75;
+}
+
+/* ---------- Sampul: karcis yang disobek ---------- */
+
+.sampul {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  background:
+    radial-gradient(rgba(255, 255, 255, 0.14) 1.5px, transparent 1.7px) 0 0 / 14px 14px,
+    var(--kobalt);
+  overflow: hidden;
+}
+
+.karcis {
+  width: min(21rem, 100%);
+  transform: rotate(-3deg);
+}
+
+.badan {
+  position: relative;
+  padding: 1.5rem 1.4rem 1.3rem;
+  border-radius: 20px 20px 0 0;
+  background: var(--lemon);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3);
+  display: grid;
+  gap: 0.75rem;
+}
+
+.karcisKecil {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: #3b3a12;
+}
+
+.karcisNama {
+  display: grid;
+  font-family: var(--f-karcis), sans-serif;
+  font-weight: 800;
+  font-size: clamp(2.1rem, 11vw, 2.9rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+}
+
+.plus {
+  color: var(--kobalt);
+}
+
+.karcisTanggal {
+  font-family: var(--f-karcis), sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.karcisUntuk {
+  padding-top: 0.75rem;
+  border-top: 2px solid var(--tinta);
+}
+
+.karcisTamu {
+  font-weight: 700;
+  font-size: 1.15rem;
+  line-height: 1.3;
+}
+
+.stub {
+  position: relative;
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 4.25rem;
+  padding: 1rem;
+  border: 0;
+  border-top: 2.5px dashed var(--tinta);
+  border-radius: 0 0 20px 20px;
+  background: var(--lemon);
+  color: var(--tinta);
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: grab;
+  touch-action: none;
+  transform-origin: 0 0;
+  transform: translateY(calc(var(--tarik, 0) * 0.55px)) rotate(calc(var(--tarik, 0) * 0.07deg));
+  transition: transform 0.45s cubic-bezier(0.3, 1.5, 0.5, 1);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3);
+}
+
+.stub[data-tarik] {
+  transition: none;
+  cursor: grabbing;
+}
+
+.stub::before,
+.stub::after {
+  content: "";
+  position: absolute;
+  top: -13px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--kobalt);
+}
+
+.stub::before {
+  left: -12px;
+}
+
+.stub::after {
+  right: -12px;
+}
+
+.stub:focus-visible {
+  outline: 3px solid var(--pink);
+  outline-offset: 4px;
+}
+
+.gunting {
+  width: 1.3rem;
+  height: 1.3rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.sampul[data-phase="bukak"] .stub {
+  animation: jatuh 0.9s cubic-bezier(0.5, 0, 0.9, 0.5) forwards;
+}
+
+.sampul[data-phase="bukak"] .badan {
+  animation: terbang 0.9s 0.12s cubic-bezier(0.6, -0.35, 0.7, 0.4) forwards;
+}
+
+.sampul[data-phase="bukak"] {
+  animation: pudar 0.45s 0.7s forwards;
+}
+
+@keyframes jatuh {
+  to {
+    transform: translateY(110vh) rotate(32deg);
+  }
+}
+
+@keyframes terbang {
+  to {
+    transform: translateY(-120vh) rotate(-12deg);
+  }
+}
+
+@keyframes pudar {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* ---------- Pembuka ---------- */
+
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  align-content: end;
+  gap: 0.75rem;
+  padding: 6rem max(1.25rem, calc(50% - 15rem)) 5.5rem;
+  color: var(--lemon);
+  overflow: hidden;
+}
+
+.heroKecil {
+  font-family: var(--f-karcis), sans-serif;
+  font-weight: 500;
+  color: #ffffff;
+}
+
+.heroNama {
+  display: grid;
+  font-family: var(--f-karcis), sans-serif;
+  font-weight: 800;
+  font-size: min(6rem, calc((min(100vw, 32rem) - 2.5rem) / (var(--panjang, 6) * 0.8)));
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+}
+
+.heroNama .plus {
+  color: var(--pink);
+}
+
+.stiker {
+  position: absolute;
+  top: 4.5rem;
+  right: max(1.25rem, calc(50% - 15rem));
+  width: 7.25rem;
+  height: 7.25rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--pink);
+  color: var(--tinta);
+  font-family: var(--f-karcis), sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  border: 3px solid var(--tinta);
+  box-shadow: 4px 4px 0 var(--tinta);
+  transform: rotate(12deg);
+}
+
+.pita {
+  overflow: hidden;
+  white-space: nowrap;
+  background: var(--lemon);
+  color: var(--kobalt);
+  border-block: 3px solid var(--tinta);
+  font-family: var(--f-karcis), sans-serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  padding: 0.65rem 0;
+}
+
+.pitaJalan {
+  display: flex;
+  width: max-content;
+  animation: geser 22s linear infinite;
+}
+
+.pitaJalan span {
+  padding-right: 0.3em;
+}
+
+@keyframes geser {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------- Blok warna ---------- */
+
+.blok {
+  padding: 3.5rem 0 4rem;
+}
+
+.putih {
+  background: #ffffff;
+}
+
+.merahMuda {
+  background: var(--pink);
+}
+
+.biru {
+  background: var(--kobalt);
+  color: #ffffff;
+}
+
+.h2 {
+  font-family: var(--f-karcis), sans-serif;
+  font-weight: 800;
+  font-size: clamp(1.9rem, 9vw, 2.5rem);
+  line-height: 1;
+  letter-spacing: -0.025em;
+}
+
+.salam {
+  font-weight: 700;
+}
+
+/* Kartu gosok */
+
+.gosok {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.gosokKartu {
+  position: relative;
+  min-height: 9.5rem;
+  border: 3px solid var(--tinta);
+  border-radius: 18px;
+  background: var(--lemon);
+  box-shadow: 6px 6px 0 var(--tinta);
+  overflow: hidden;
+}
+
+.gosokIsi {
+  padding: 1.4rem 1.25rem;
+  display: grid;
+  gap: 0.15rem;
+}
+
+.gosokHari {
+  font-family: var(--f-karcis), sans-serif;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.gosokTanggal {
+  font-family: var(--f-karcis), sans-serif;
+  font-weight: 800;
+  font-size: clamp(1.6rem, 8vw, 2.2rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.gosokLapis {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+  transition: opacity 0.5s;
+}
+
+.gosokKartu[data-terbuka] .gosokLapis {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.gosokLewati {
+  justify-self: start;
+  padding: 0.35rem 0;
+  border: 0;
+  background: none;
+  color: var(--c-muted);
+  font: inherit;
+  font-size: 0.875rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.countCell {
+  border: 3px solid var(--tinta);
+  border-radius: 14px;
+  box-shadow: 4px 4px 0 var(--tinta);
+}
+
+.countNum {
+  font-weight: 800;
+  font-size: 1.6rem;
+}
+
+.tombolKecil {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.9rem;
+  padding: 0 1.15rem;
+  border-radius: 999px;
+  background: var(--tinta);
+  color: var(--lemon);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* Kartu mempelai */
+
+.duaKartu {
+  display: grid;
+  gap: 1.1rem;
+  margin-top: 0.5rem;
+}
+
+.kartu {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1.25rem;
+  background: #ffffff;
+  border: 3px solid var(--tinta);
+  border-radius: 18px;
+  box-shadow: 6px 6px 0 var(--tinta);
+  transform: rotate(var(--miring, 0deg));
+}
+
+.inisial {
+  display: grid;
+  place-items: center;
+  width: 3.2rem;
+  height: 3.2rem;
+  margin-bottom: 0.4rem;
+  border-radius: 50%;
+  background: var(--lemon);
+  border: 3px solid var(--tinta);
+  font-family: var(--f-karcis), sans-serif;
+  font-weight: 800;
+  font-size: 1.4rem;
+}
+
+.kartuNama {
+  font-family: var(--f-karcis), sans-serif;
+  font-weight: 700;
+  font-size: 1.3rem;
+  line-height: 1.15;
+}
+
+/* Jadwal: setiap acara satu potongan tiket */
+
+.acara {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 1.1rem;
+}
+
+.tiket {
+  position: relative;
+  display: grid;
+  grid-template-columns: 6.75rem 1fr;
+  background: var(--lemon);
+  color: var(--tinta);
+  border: 3px solid var(--tinta);
+  border-radius: 14px;
+}
+
+.tiket::before,
+.tiket::after {
+  content: "";
+  position: absolute;
+  left: calc(6.75rem - 13px);
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--kobalt);
+  border: 3px solid var(--tinta);
+}
+
+.tiket::before {
+  top: -13px;
+}
+
+.tiket::after {
+  bottom: -13px;
+}
+
+.tiketJam {
+  padding: 1rem 0.75rem;
+  border-right: 3px dashed var(--tinta);
+  font-family: var(--f-karcis), sans-serif;
+  font-weight: 700;
+  font-size: 0.875rem;
+  line-height: 1.25;
+}
+
+.tiketIsi {
+  padding: 1rem;
+  min-width: 0;
+}
+
+.tiketNama {
+  font-family: var(--f-karcis), sans-serif;
+  font-weight: 700;
+  font-size: 1.15rem;
+  line-height: 1.2;
+}
+
+.petaKartu {
+  margin-top: 0.75rem;
+  padding: 0.75rem;
+  background: #ffffff;
+  color: var(--tinta);
+  border: 3px solid var(--tinta);
+  border-radius: 18px;
+  box-shadow: 6px 6px 0 var(--tinta);
+}
+
+.mapFrame {
+  border: 2px solid var(--tinta);
+  border-radius: 10px;
+}
+
+.pillSolid,
+.pillGhost {
+  border: 2.5px solid var(--tinta);
+  border-radius: 999px;
+}
+
+/* Form dan ucapan */
+
+.input,
+.choice span,
+.stepper {
+  border: 2.5px solid var(--tinta);
+}
+
+.buttonSolid {
+  border: 3px solid var(--tinta);
+  box-shadow: 4px 4px 0 var(--tinta);
+  font-family: var(--f-karcis), sans-serif;
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.buttonSolid:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 var(--tinta);
+}
+
+.rsvpDone {
+  border: 3px solid var(--tinta);
+  background: var(--lemon);
+  box-shadow: 6px 6px 0 var(--tinta);
+}
+
+.wishTitle {
+  font-weight: 700;
+}
+
+.bubble {
+  border: 2px solid var(--tinta);
+  border-radius: 14px 14px 14px 4px;
+}
+
+.avatar {
+  border: 2px solid var(--tinta);
+  background: var(--lemon);
+  color: var(--tinta);
+  filter: none;
+}
+
+.avatar[data-tone="1"] {
+  background: var(--pink);
+  filter: none;
+}
+
+.avatar[data-tone="2"] {
+  background: #ffffff;
+  filter: none;
+}
+
+.avatar[data-tone="3"] {
+  background: var(--kobalt);
+  color: #ffffff;
+  filter: none;
+}
+
+.skeleton {
+  height: 20rem;
+  border-radius: 14px;
+  background: #f1f1f4;
+}
+
+/* Penutup */
+
+.penutup {
+  padding: 4rem 0 6.5rem;
+  background: var(--tinta);
+  color: #ffffff;
+}
+
+.sampaiJumpa {
+  font-family: var(--f-karcis), sans-serif;
+  font-weight: 800;
+  font-size: clamp(2.4rem, 13vw, 3.8rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  color: var(--lemon);
+  margin-bottom: 0.75rem;
+}
+
+.pengundang {
+  font-family: var(--f-karcis), sans-serif;
+  font-weight: 600;
+  font-size: 1.2rem;
+  line-height: 1.3;
+}
+
+/* Tombol musik */
+
+.musik {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.9rem;
+  padding: 0 1rem;
+  border: 3px solid var(--tinta);
+  border-radius: 999px;
+  background: var(--lemon);
+  color: var(--tinta);
+  font-family: var(--f-karcis), sans-serif;
+  font-weight: 700;
+  font-size: 0.8rem;
+  box-shadow: 3px 3px 0 var(--tinta);
+  cursor: pointer;
+}
+
+.eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 0.9rem;
+}
+
+.eq i {
+  width: 3px;
+  height: 30%;
+  background: var(--tinta);
+}
+
+.musik[data-playing] .eq i {
+  animation: getar 0.8s ease-in-out infinite alternate;
+}
+
+.musik[data-playing] .eq i:nth-child(2) {
+  animation-delay: -0.3s;
+}
+
+.musik[data-playing] .eq i:nth-child(3) {
+  animation-delay: -0.55s;
+}
+
+@keyframes getar {
+  from {
+    height: 25%;
+  }
+  to {
+    height: 100%;
+  }
+}
