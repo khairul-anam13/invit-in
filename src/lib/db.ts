@@ -108,13 +108,14 @@ async function migrate(c: Client) {
 }
 
 async function init(): Promise<Client> {
-  let url = process.env.DATABASE_URL;
+  // Integrasi Turso di Vercel mengisi nama TURSO_*.
+  let url = process.env.DATABASE_URL || process.env.TURSO_DATABASE_URL;
   if (!url) {
     const dir = path.join(process.cwd(), "data");
     mkdirSync(dir, { recursive: true });
     url = "file:" + path.join(dir, "undangan.db").replace(/\\/g, "/");
   }
-  const client = createClient({ url, authToken: process.env.DATABASE_AUTH_TOKEN || undefined });
+  const client = createClient({ url, authToken: process.env.DATABASE_AUTH_TOKEN || process.env.TURSO_AUTH_TOKEN || undefined });
   await client.batch(SCHEMA, "write");
   await migrate(client);
   return client;
