@@ -1,12 +1,14 @@
 "use client";
 
+import type { Musik } from "@/lib/konten";
+
 /**
  * Keadaan kecil yang dibagi antar komponen: sampul sudah dibuka atau belum,
  * dan musik sedang berbunyi atau tidak.
  */
 type State = { opened: boolean; playing: boolean };
 type Engine = { start: () => void; stop: () => void };
-export type MusikKind = "gamelan" | "kotak-musik";
+export type MusikKind = Exclude<Musik, "tanpa">;
 
 let state: State = { opened: false, playing: false };
 const listeners = new Set<() => void>();
@@ -71,11 +73,13 @@ export function playMusic() {
   }
   const audio = ctx;
   const want = kind;
-  const load: Promise<Engine> =
-    want === "gamelan"
-      ? import("./gamelan").then((m) => m.createGamelan(audio))
-      : import("./kotakMusik").then((m) => m.createKotakMusik(audio));
-  load.then((e) => {
+  const muat: Record<MusikKind, () => Promise<Engine>> = {
+    gamelan: () => import("./gamelan").then((m) => m.createGamelan(audio)),
+    "kotak-musik": () => import("./kotakMusik").then((m) => m.createKotakMusik(audio)),
+    koto: () => import("./koto").then((m) => m.createKoto(audio)),
+    chip: () => import("./chip").then((m) => m.createChip(audio)),
+  };
+  muat[want]().then((e) => {
     if (kind !== want) return;
     engine = e;
     if (state.playing) engine.start();

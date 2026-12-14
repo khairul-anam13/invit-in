@@ -9,6 +9,8 @@ export type TemaInfo = {
   warna: [string, string, string, string];
   musik: Musik;
   bahasa: "jv" | "id";
+  /** Tema ini menampilkan foto yang diunggah klien. */
+  foto?: true;
 };
 
 /** Daftar tema. Komponennya didaftarkan di components/tema/Render.tsx dengan id yang sama. */
@@ -57,6 +59,53 @@ export const TEMA: TemaInfo[] = [
     warna: ["#eef0ec", "#1f2421", "#3d6b5a", "#b9c4bc"],
     musik: "kotak-musik",
     bahasa: "id",
+  },
+  {
+    id: "mizuhiki",
+    nama: "Mizuhiki",
+    gaya: "Jepang modern",
+    ringkas: "Amplop pernikahan Jepang dengan simpul tali yang dilepas tamu, nama tegak lurus, dan kotak ramalan omikuji.",
+    warna: ["#f2f6f5", "#16233f", "#dc3426", "#f2b8c0"],
+    musik: "koto",
+    bahasa: "id",
+  },
+  {
+    id: "kameo",
+    nama: "Kameo",
+    gaya: "Klasik estetik",
+    ringkas: "Relief porselen putih di atas biru. Liontin terbuka di awal, medali mempelai bisa dibalik.",
+    warna: ["#527599", "#ffffff", "#f4e6c0", "#2c4660"],
+    musik: "kotak-musik",
+    bahasa: "id",
+    foto: true,
+  },
+  {
+    id: "boncengan",
+    nama: "Boncengan",
+    gaya: "Animasi vektor",
+    ringkas: "Mempelai berboncengan skuter dari pagi sampai malam. Perjalanannya maju saat tamu menggulir layar.",
+    warna: ["#9fdcf2", "#1f2a52", "#ff6a3d", "#ffd34e"],
+    musik: "kotak-musik",
+    bahasa: "id",
+  },
+  {
+    id: "piksel",
+    nama: "Piksel",
+    gaya: "Pixel love",
+    ringkas: "Layar judul 8-bit, kartu pemain mempelai, dan permainan lompat untuk mempertemukan mereka.",
+    warna: ["#ffd9ea", "#3a2560", "#d1296a", "#6fd3c4"],
+    musik: "chip",
+    bahasa: "id",
+  },
+  {
+    id: "klise",
+    nama: "Klise",
+    gaya: "Fotografi",
+    ringkas: "Foto Anda jadi bintangnya. Rana kamera membuka undangan, foto tercetak pelan saat digulir, dan lembar kontaknya bisa diperbesar.",
+    warna: ["#d5d8da", "#15181b", "#c9281c", "#8b9298"],
+    musik: "kotak-musik",
+    bahasa: "id",
+    foto: true,
   },
 ];
 

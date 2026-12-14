@@ -24,6 +24,7 @@ import {
   type Invitation,
 } from "@/lib/invitations";
 import { formatTanggal, namaHari, judulPasangan, tanggalUtama } from "@/lib/konten";
+import { hapusFotoDb, simpanFoto } from "@/lib/foto";
 import { kontenDariForm } from "@/lib/konten-form";
 import { guestUrl, renderMessage } from "@/lib/message";
 import { sendViaFonnte } from "@/lib/fonnte";
@@ -171,6 +172,42 @@ export async function simpanIsi(inv: string, _prev: FormState, form: FormData): 
   updateTag(`undangan:${invitation.slug}`);
   refresh();
   return { status: "ok", message: "Isi undangan disimpan. Tamu langsung melihat versi baru." };
+}
+
+/* ---------- Foto ---------- */
+
+async function simpanDaftarFoto(i: Invitation, foto: Invitation["content"]["foto"]) {
+  await updateInvitationContent(i.id, { ...i.content, foto });
+  updateTag(`undangan:${i.slug}`);
+  refresh();
+}
+
+/** Satu foto per panggilan, sudah diperkecil di peramban pengunggah. */
+export async function tambahFoto(inv: string, form: FormData): Promise<FormState> {
+  const i = await guard(inv);
+  const besar = form.get("besar");
+  const kecil = form.get("kecil");
+  if (!(besar instanceof File) || !(kecil instanceof File)) return { status: "error", message: "Foto tidak terbaca." };
+  try {
+    const foto = await simpanFoto(i.id, besar, kecil, Number(form.get("w")), Number(form.get("h")));
+    await simpanDaftarFoto(i, [...i.content.foto, foto]);
+    return { status: "ok" };
+  } catch (e) {
+    return { status: "error", message: e instanceof Error ? e.message : "Foto gagal disimpan." };
+  }
+}
+
+export async function hapusFoto(inv: string, id: string) {
+  const i = await guard(inv);
+  await hapusFotoDb(i.id, String(id));
+  await simpanDaftarFoto(i, i.content.foto.filter((f) => f.id !== id));
+}
+
+/** Pindahkan foto ke urutan pertama. */
+export async function jadikanFotoUtama(inv: string, id: string) {
+  const i = await guard(inv);
+  const f = i.content.foto.find((x) => x.id === id);
+  if (f) await simpanDaftarFoto(i, [f, ...i.content.foto.filter((x) => x.id !== id)]);
 }
 
 /* ---------- Ucapan ---------- */

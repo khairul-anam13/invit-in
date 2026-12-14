@@ -3,7 +3,7 @@
 import { useActionState, useState } from "react";
 import { simpanIsi, type FormState } from "@/app/kelola/actions";
 import { keAksaraJawa } from "@/lib/aksara";
-import { kontenKosong, parseMapInput, type Acara, type Konten, type Mempelai } from "@/lib/konten";
+import { kontenKosong, MUSIK, parseMapInput, type Acara, type Konten, type Mempelai } from "@/lib/konten";
 import s from "./kelola.module.css";
 
 type Props = { inv: string; konten: Konten; aksenBawaan: string };
@@ -174,9 +174,11 @@ export function IsiEditor({ inv, konten, aksenBawaan }: Props) {
           <label className={s.label}>
             Musik
             <select name="musik" defaultValue={konten.musik} className={s.input}>
-              <option value="gamelan">Gamelan slendro</option>
-              <option value="kotak-musik">Kotak musik</option>
-              <option value="tanpa">Tanpa musik</option>
+              {MUSIK.map(([id, nama]) => (
+                <option key={id} value={id}>
+                  {nama}
+                </option>
+              ))}
             </select>
           </label>
           <div className={s.label}>

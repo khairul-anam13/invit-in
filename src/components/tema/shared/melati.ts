@@ -20,7 +20,11 @@ const KELOPAK = ["#f2b5a7", "#e88d8d", "#fbe3c0"].map((c) =>
   svg(`<path d="M0-10C7-6 7 4 0 10C-7 4-7-6 0-10Z" fill="${c}"/>`),
 );
 
-export type Rupa = "melati" | "konfeti" | "kelopak";
+const PIKSEL = ["#e8437f", "#6fd3c4", "#ffc94d"].map((c) =>
+  svg(`<path shape-rendering="crispEdges" d="M-9-9h6v3h6v-3h6v3h3v6h-3v3h-3v3h-3v3h-6v-3h-3v-3h-3v-3h-3v-6h3z" fill="${c}"/>`),
+);
+
+export type Rupa = "melati" | "konfeti" | "kelopak" | "piksel";
 
 /**
  * Taburan dari atas layar: melati, konfeti, atau kelopak.
@@ -29,7 +33,7 @@ export type Rupa = "melati" | "konfeti" | "kelopak";
 export function sawurKembang(count = 28, rupa: Rupa = "melati") {
   if (typeof document === "undefined") return;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const pool = rupa === "konfeti" ? KONFETI : rupa === "kelopak" ? KELOPAK : [MELATI];
+  const pool = rupa === "konfeti" ? KONFETI : rupa === "kelopak" ? KELOPAK : rupa === "piksel" ? PIKSEL : [MELATI];
   const layer = document.createElement("div");
   layer.setAttribute("aria-hidden", "true");
   layer.style.cssText = "position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:60";

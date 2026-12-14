@@ -390,3 +390,63 @@ textarea.input {
   stroke-width: 2;
   stroke-linejoin: round;
 }
+
+.skeleton {
+  height: 20rem;
+  border-radius: var(--c-radius);
+  background: var(--c-line);
+  opacity: 0.3;
+}
+
+/* Tombol musik melayang, dipakai lewat Kerangka. */
+.musik {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.9rem;
+  padding: 0 1rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--c-fg);
+  color: var(--c-bg);
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 0.9rem;
+}
+
+.eq i {
+  width: 3px;
+  height: 100%;
+  background: currentColor;
+  transform: scaleY(0.3);
+  transform-origin: bottom;
+}
+
+.musik[data-playing] .eq i {
+  animation: eqGetar 0.8s ease-in-out infinite alternate;
+}
+
+.musik[data-playing] .eq i:nth-child(2) {
+  animation-delay: -0.3s;
+}
+
+.musik[data-playing] .eq i:nth-child(3) {
+  animation-delay: -0.55s;
+}
+
+@keyframes eqGetar {
+  to {
+    transform: scaleY(1);
+  }
+}

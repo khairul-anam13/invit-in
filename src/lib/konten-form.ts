@@ -1,5 +1,5 @@
 import { keAksaraJawa } from "./aksara";
-import { parseMapInput, type Acara, type Konten, type Mempelai, type Musik, type Zona } from "./konten";
+import { MUSIK, parseMapInput, type Acara, type Konten, type Mempelai, type Zona } from "./konten";
 
 const str = (form: FormData, key: string, max = 300) => String(form.get(key) ?? "").trim().slice(0, max);
 
@@ -50,7 +50,7 @@ export function kontenDariForm(form: FormData, lama: Konten): { ok: true; konten
   }
 
   const zona = (["WIB", "WITA", "WIT"] as Zona[]).find((z) => z === form.get("zona")) ?? lama.zona;
-  const musik = (["gamelan", "kotak-musik", "tanpa"] as Musik[]).find((m) => m === form.get("musik")) ?? lama.musik;
+  const musik = MUSIK.find(([m]) => m === form.get("musik"))?.[0] ?? lama.musik;
   const aksen = str(form, "aksen", 7);
 
   return {
@@ -72,6 +72,7 @@ export function kontenDariForm(form: FormData, lama: Konten): { ok: true; konten
       },
       musik,
       aksen: /^#[0-9a-f]{6}$/i.test(aksen) && form.get("pakaiAksen") === "on" ? aksen : "",
+      foto: lama.foto,
     },
   };
 }

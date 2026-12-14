@@ -11,6 +11,11 @@ const THEMES: Record<string, ComponentType<TemaProps>> = {
   diorama: dynamic(() => import("./diorama/Diorama").then((m) => m.Diorama)),
   karcis: dynamic(() => import("./karcis/Karcis").then((m) => m.Karcis)),
   surat: dynamic(() => import("./surat/Surat").then((m) => m.Surat)),
+  mizuhiki: dynamic(() => import("./mizuhiki/Mizuhiki").then((m) => m.Mizuhiki)),
+  kameo: dynamic(() => import("./kameo/Kameo").then((m) => m.Kameo)),
+  boncengan: dynamic(() => import("./boncengan/Boncengan").then((m) => m.Boncengan)),
+  piksel: dynamic(() => import("./piksel/Piksel").then((m) => m.Piksel)),
+  klise: dynamic(() => import("./klise/Klise").then((m) => m.Klise)),
 };
 
 export function Tema({ id, ...props }: TemaProps & { id: string }) {

@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { requireInvitation } from "@/lib/admin";
 import { temaInfo } from "@/lib/tema";
+import { FotoEditor } from "@/components/kelola/FotoEditor";
 import { IsiEditor } from "@/components/kelola/IsiEditor";
 import s from "@/components/kelola/kelola.module.css";
 
@@ -27,6 +28,7 @@ async function Data({ params }: { params: Promise<{ slug: string }> }) {
           Lihat hasilnya
         </a>
       </p>
+      <FotoEditor inv={inv.slug} foto={inv.content.foto} dipakai={Boolean(tema.foto)} />
       <IsiEditor inv={inv.slug} konten={inv.content} aksenBawaan={tema.warna[2]} />
     </>
   );

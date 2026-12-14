@@ -47,12 +47,26 @@ Di halaman *Atur*, tombol *Coba* membuka undangan klien dengan tema lain tanpa m
 | Diorama | 3D interaktif | amplop dibuka, bukit kertas berdiri seperti buku pop-up, bergeser saat HP dimiringkan | kotak musik |
 | Karcis | modern catchy | karcis disobek, kartu gosok tanggal, warna blok | kotak musik |
 | Surat | sederhana | sampul terangkat, tipografi bersih | kotak musik |
+| Mizuhiki | Jepang modern | simpul tali amplop dilepas, nama tegak, kotak ramalan omikuji | koto |
+| Kameo | klasik estetik | liontin terbuka, relief porselen, medali mempelai bisa dibalik | kotak musik |
+| Boncengan | animasi vektor | skuter menyapu sampul, lalu melaju dari pagi sampai malam mengikuti guliran | kotak musik |
+| Piksel | pixel love | layar judul 8-bit, permainan lompat mengumpulkan hati | 8-bit |
+| Klise | fotografi | jendela bidik dan rana kamera, lembar kontak yang bisa diperbesar | kotak musik |
 
 Musik disintesis di peramban, tanpa file audio. Klien bisa mematikannya di *Isi undangan*.
 Semua tema menghormati pengaturan "kurangi gerakan" di HP.
 
 Kode tema ada di `src/components/tema/{nama}/`. Bagian yang sama (RSVP, ucapan, peta,
 hitung mundur, musik) ada di `src/components/tema/shared/`. Daftar tema di `src/lib/tema.ts`.
+
+## Foto
+
+Klien mengunggah sampai 12 foto di *Isi undangan*. Peramban mengecilkan foto sebelum dikirim,
+lalu server menyimpannya di tabel `photos` dan menyajikannya lewat `/foto/{id}`. Foto pertama
+menjadi foto utama. Klise dan Kameo menampilkan foto; keduanya tetap utuh tanpa foto.
+
+Foto di halaman contoh adalah ilustrasi buatan `scripts/foto-contoh.mjs`. Untuk menggantinya,
+timpa berkas di `public/contoh/` dengan nama dan rasio yang sama.
 
 ## Kirim WhatsApp
 
@@ -81,7 +95,7 @@ src/app/demo/[tema]/             contoh tema
 src/app/admin/                   panel pemilik
 src/app/kelola/[slug]/           panel kelola per undangan
 src/app/[slug]/                  undangan untuk tamu
-src/components/tema/             lima tema dan bagian bersama
+src/components/tema/             sepuluh tema dan bagian bersama
 src/components/admin/            komponen panel pemilik
 src/components/kelola/           komponen panel kelola
 src/content/seed.ts              data Sri & Agus dan data contoh

@@ -49,6 +49,15 @@ const SCHEMA = [
     created_at TEXT NOT NULL,
     hidden INTEGER NOT NULL DEFAULT 0
   )`,
+  `CREATE TABLE IF NOT EXISTS photos (
+    id TEXT PRIMARY KEY,
+    invitation_id INTEGER NOT NULL,
+    type TEXT NOT NULL,
+    data BLOB NOT NULL,
+    thumb BLOB NOT NULL,
+    created_at TEXT NOT NULL
+  )`,
+  `CREATE INDEX IF NOT EXISTS photos_inv ON photos (invitation_id)`,
   `CREATE TABLE IF NOT EXISTS settings (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -59,7 +68,7 @@ const SCHEMA = [
  * Koneksi disimpan di globalThis supaya hot reload tidak membuka koneksi baru terus.
  * Naikkan SKEMA setiap kali SCHEMA atau migrate() berubah, agar server dev yang sedang jalan ikut migrasi.
  */
-const SKEMA = 2;
+const SKEMA = 3;
 const globalForDb = globalThis as unknown as { __undanganDb?: Promise<Client>; __undanganSkema?: number };
 
 async function columns(c: Client, table: string): Promise<Set<string>> {

@@ -32,7 +32,28 @@ export type Lokasi = {
   embed: string;
 };
 
-export type Musik = "gamelan" | "kotak-musik" | "tanpa";
+export type Musik = "gamelan" | "kotak-musik" | "koto" | "chip" | "tanpa";
+
+/** Pilihan musik beserta namanya di panel dan katalog. */
+export const MUSIK: [Musik, string][] = [
+  ["gamelan", "Gamelan slendro"],
+  ["kotak-musik", "Kotak musik"],
+  ["koto", "Petikan koto"],
+  ["chip", "Musik 8-bit"],
+  ["tanpa", "Tanpa musik"],
+];
+
+export const namaMusik = (m: Musik) => MUSIK.find(([id]) => id === m)?.[1] ?? "";
+
+/** Foto undangan. Berkasnya di tabel photos, di sini hanya id dan ukuran asli. */
+export type Foto = { id: string; w: number; h: number };
+export const MAKS_FOTO = 12;
+
+export function fotoUrl(f: Foto, kecil = false): string {
+  if (f.id.startsWith("contoh-")) return `/contoh/${f.id}${kecil ? "-k" : ""}.webp`;
+  return `/foto/${f.id}${kecil ? "?k=1" : ""}`;
+}
+
 export type Zona = "WIB" | "WITA" | "WIT";
 
 export type Konten = {
@@ -49,6 +70,8 @@ export type Konten = {
   musik: Musik;
   /** Warna aksen pilihan klien (hex). Kosong = warna bawaan tema. */
   aksen: string;
+  /** Foto pertama menjadi foto utama. */
+  foto: Foto[];
 };
 
 export const ZONA_OFFSET: Record<Zona, string> = { WIB: "+07:00", WITA: "+08:00", WIT: "+09:00" };
@@ -191,6 +214,7 @@ export function kontenKosong(): Konten {
     pengundang: { salam: "Kami yang berbahagia,", nama: "", alias: "" },
     musik: "kotak-musik",
     aksen: "",
+    foto: [],
   };
 }
 
@@ -205,6 +229,7 @@ export function normalizeKonten(raw: unknown): Konten {
     pria: { ...base.pria, ...(k.pria ?? {}) },
     lokasi: { ...base.lokasi, ...(k.lokasi ?? {}) },
     pengundang: { ...base.pengundang, ...(k.pengundang ?? {}) },
+    foto: Array.isArray(k.foto) ? k.foto : [],
     acara: Array.isArray(k.acara) ? k.acara.map((a) => ({ ...base.acara[0], ...a })) : base.acara,
   };
 }

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { youngSerif } from "@/components/fonts";
 import { BRAND } from "@/lib/brand";
+import { namaMusik } from "@/lib/konten";
 import { TEMA } from "@/lib/tema";
 import s from "@/components/katalog/katalog.module.css";
 
@@ -50,7 +51,7 @@ export default function Katalog() {
                 <h2 className={s.pitaNama}>{t.nama}</h2>
                 <p className={s.pitaGaya}>{t.gaya}</p>
                 <p className={s.pitaRingkas}>{t.ringkas}</p>
-                <p className={s.pitaMusik}>Musik: {t.musik === "gamelan" ? "gamelan slendro" : "kotak musik"}</p>
+                <p className={s.pitaMusik}>Musik: {namaMusik(t.musik).toLowerCase()}</p>
                 <Link href={`/demo/${t.id}`} className={s.pitaTombol}>
                   Buka contoh {t.nama}
                 </Link>

@@ -53,6 +53,7 @@ export const SEED_SRI_AGUS: Konten = {
   pengundang: { salam: "Atur taklim kulo,", nama: "Kel. Bp. Nyono lan Ibu Narmi", alias: "(Hadi Wiyono)" },
   musik: "gamelan",
   aksen: "",
+  foto: [],
 };
 
 /** Data contoh untuk halaman demo tema. Nama dan alamat fiktif. */
@@ -86,4 +87,12 @@ export const DEMO_KONTEN: Konten = {
   pengundang: { salam: "Kami yang berbahagia,", nama: "Kel. Bp. Hartono & Kel. Bp. Sugeng Riyadi", alias: "" },
   musik: "kotak-musik",
   aksen: "",
+  foto: [
+    { id: "contoh-1", w: 1200, h: 1500 },
+    { id: "contoh-2", w: 1200, h: 800 },
+    { id: "contoh-3", w: 1200, h: 1500 },
+    { id: "contoh-4", w: 1200, h: 800 },
+    { id: "contoh-5", w: 1200, h: 1500 },
+    { id: "contoh-6", w: 1200, h: 800 },
+  ],
 };

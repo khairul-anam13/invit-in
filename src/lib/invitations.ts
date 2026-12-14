@@ -55,7 +55,7 @@ function toInvitation(r: Row): Invitation {
 }
 
 export const RESERVED_SLUGS = new Set([
-  "admin", "kelola", "demo", "api", "_next", "masuk", "favicon.ico", "opengraph-image", "robots.txt", "sitemap.xml",
+  "admin", "kelola", "demo", "contoh", "foto", "api", "_next", "masuk", "favicon.ico", "opengraph-image", "robots.txt", "sitemap.xml",
 ]);
 
 export function cleanSlug(raw: string): string {
@@ -201,6 +201,7 @@ export async function deleteInvitation(id: number) {
   await c.batch(
     [
       { sql: "DELETE FROM wishes WHERE invitation_id = ?", args: [id] },
+      { sql: "DELETE FROM photos WHERE invitation_id = ?", args: [id] },
       { sql: "DELETE FROM guests WHERE invitation_id = ?", args: [id] },
       { sql: "DELETE FROM invitations WHERE id = ?", args: [id] },
     ],
